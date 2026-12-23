@@ -511,11 +511,7 @@ export class BanglaCalendar {
 	 * - Negative values subtract days from the current date
 	 */
 	addDays(days: number): BanglaCalendar {
-		const date = this.toDate();
-
-		return new BanglaCalendar(date.setDate(date.getDate() + days), {
-			variant: this.variant,
-		});
+		return this.#addToGregorian(0, days);
 	}
 
 	/**
@@ -545,11 +541,7 @@ export class BanglaCalendar {
 	 * - Useful for scheduling recurring weekly events
 	 */
 	addWeeks(weeks: number): BanglaCalendar {
-		const date = this.toDate();
-
-		return new BanglaCalendar(date.setDate(date.getDate() + weeks * 7), {
-			variant: this.variant,
-		});
+		return this.#addToGregorian(0, weeks * 7);
 	}
 
 	/**
@@ -591,11 +583,7 @@ export class BanglaCalendar {
 	 */
 	addMonths(months: number, overflow = true): BanglaCalendar {
 		if (overflow) {
-			const current = this.toDate();
-
-			return new BanglaCalendar(current.setMonth(current.getMonth() + months), {
-				variant: this.variant,
-			});
+			return this.#addToGregorian(months, 0);
 		} else {
 			const { variant, year, month, date } = this;
 
@@ -864,6 +852,16 @@ export class BanglaCalendar {
 		};
 
 		return _formatDateCore(format || 'ddd, DD mmmm (SS), YYYY বঙ্গাব্দ', dateComponents);
+	}
+
+	/** Shift the Gregorian date by calendar months and days, independent of the local time zone */
+	#addToGregorian(months: number, days: number) {
+		const { year, month, date } = this.gregorian;
+
+		// The constructor reads local date parts, so build the `Date` from local parts too
+		return new BanglaCalendar(new Date(year, month - 1 + months, date + days), {
+			variant: this.variant,
+		});
 	}
 
 	/** Process Gregorian base year and calculated year from optional Bangla year and month */

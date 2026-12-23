@@ -23,4 +23,16 @@ describe('BanglaCalendar west of UTC', () => {
 		expect(date.weekDay).toBe(1);
 		expect(date.toDate().toISOString()).toBe('2025-04-14T00:00:00.000Z');
 	});
+
+	it('moves by the requested days, weeks and months', () => {
+		const date = new BanglaCalendar(1432, 1, 1);
+
+		expect(date.addDays(0).toJSON()).toBe('১৪৩২-০১-০১');
+		expect(date.addDays(1).toJSON()).toBe('১৪৩২-০১-০২');
+		expect(date.addDays(-1).toJSON()).toBe('১৪৩১-১২-৩০');
+		expect(date.addWeeks(1).toJSON()).toBe('১৪৩২-০১-০৮');
+		expect(date.addMonths(1).toJSON()).toBe('১৪৩২-০১-৩১');
+		// New York springs forward on 9 March 2025
+		expect(new BanglaCalendar(1431, 11, 23).addDays(1).toJSON()).toBe('১৪৩১-১১-২৪');
+	});
 });
