@@ -14,4 +14,9 @@ describe('parseQueryString', () => {
 			constructor: ['a', 'b'],
 		});
 	});
+
+	it('keeps empty values as strings instead of turning them into 0', () => {
+		expect(parseQueryString('foo&b=2&c=&d=%20')).toEqual({ foo: '', b: 2, c: '', d: ' ' });
+		expect(parseQueryString('e=&e=0')).toEqual({ e: ['', 0] });
+	});
 });
