@@ -6,7 +6,6 @@ import type { Enumerate, NumberRange } from '../number/types';
 import { BN_DAYS, BN_MONTH_TABLES, BN_MONTHS, BN_YEAR_OFFSET, MS_PER_DAY } from './constants';
 import {
 	_bnDaysMonthIdx,
-	_extractDateUnits,
 	_formatDateCore,
 	_getBnSeason,
 	_getBnYear,
@@ -310,9 +309,15 @@ export class BanglaCalendar {
 			en: bnDate as NumberRange<1, 31>,
 		};
 
-		const { gy, gm, gd, wd } = _extractDateUnits(this.toDate());
+		// `toDate()` is UTC midnight, so only its UTC parts name the calendar day
+		const greg = this.toDate();
+		const wd = greg.getUTCDay() as Enumerate<7>;
 
-		this.gregorian = { year: gy, month: gm, date: gd };
+		this.gregorian = {
+			year: greg.getUTCFullYear(),
+			month: (greg.getUTCMonth() + 1) as NumberRange<1, 12>,
+			date: greg.getUTCDate() as NumberRange<1, 31>,
+		};
 
 		this.weekDay = wd;
 
