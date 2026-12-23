@@ -5,7 +5,7 @@
  * @returns Boolean: `true` if the number is prime, otherwise `false`.
  */
 export const isPrime = (number: number): boolean => {
-	if (number < 2) return false;
+	if (!Number.isInteger(number) || number < 2) return false;
 	if (number === 2 || number === 3) return true;
 	if (number % 2 === 0 || number % 3 === 0) return false;
 
@@ -31,8 +31,7 @@ export const findPrimeNumbers = (start = 1, end = 1000): number[] => {
 		[startNumber, endNumber] = [end, start];
 	}
 
-	return Array.from(
-		{ length: endNumber - startNumber + 1 },
-		(_, i) => startNumber + i
-	).filter(isPrime);
+	const first = Math.ceil(startNumber);
+
+	return Array.from({ length: endNumber - first + 1 }, (_, i) => first + i).filter(isPrime);
 };
