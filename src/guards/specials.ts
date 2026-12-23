@@ -125,9 +125,16 @@ export function isPhoneNumber(value: unknown): value is string {
  * @returns `true` if the value is a valid IP address, otherwise `false`.
  */
 export function isIPAddress(value: unknown): value is string {
-	return (
-		isString(value) && /^(?:\d{1,3}\.){3}\d{1,3}$|^([a-f0-9:]+:+)+[a-f0-9]+$/i.test(value)
-	);
+	if (!isString(value)) return false;
+	if (/^(?:(?:25[0-5]|2[0-4]\d|[01]?\d?\d)(?:\.(?!$)|$)){4}$/.test(value)) return true;
+	if (!/^[\da-f.]*:[\da-f.:]*$/i.test(value)) return false;
+
+	// The URL parser checks IPv6 group count, group length and `::` compression.
+	try {
+		return Boolean(new URL(`http://[${value}]`));
+	} catch {
+		return false;
+	}
 }
 
 /**

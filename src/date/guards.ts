@@ -82,7 +82,9 @@ export function isNativeTimeZoneId(value: unknown): value is TimeZoneIdNative {
 export function isLeapYear(year: Numeric): boolean {
 	const $year = normalizeNumber(year);
 
-	return $year ? ($year % 4 === 0 && $year % 100 !== 0) || $year % 400 === 0 : false;
+	if ($year === undefined) return false;
+
+	return ($year % 4 === 0 && $year % 100 !== 0) || $year % 400 === 0;
 }
 
 /**

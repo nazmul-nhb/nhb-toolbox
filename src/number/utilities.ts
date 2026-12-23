@@ -74,8 +74,9 @@ export const getRandomFloat = (min: Numeric, max: Numeric): number => {
  * @returns The appropriate ordinal suffix, optionally with the number (e.g., '1st' or 'st`, '2nd' or 'nd' and so on.).
  */
 export const getOrdinal = (num: Numeric, withNumber = true): string => {
-	const remainder10 = Number(num) % 10;
-	const remainder100 = Number(num) % 100;
+	const absolute = Math.abs(Number(num));
+	const remainder10 = absolute % 10;
+	const remainder100 = absolute % 100;
 
 	let suffix: string;
 

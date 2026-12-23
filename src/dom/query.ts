@@ -88,7 +88,7 @@ export function parseQueryString<QParams extends ParsedQueryGeneric>(
 	const entries: ParsedQueryGeneric = {};
 
 	for (const [key, value] of params.entries()) {
-		if (key in entries) {
+		if (Object.hasOwn(entries, key)) {
 			const current = entries[key];
 
 			const array = Array.isArray(current) ? [...current, value] : [current, value];
@@ -120,7 +120,7 @@ export function parseQueryStringLiteral<Q extends string>(query: Q): ParsedQuery
 	const entries: StrictObject = {};
 
 	for (const [key, value] of params.entries()) {
-		if (key in entries) {
+		if (Object.hasOwn(entries, key)) {
 			const current = entries[key];
 
 			const array = Array.isArray(current) ? [...current, value] : [current, value];
