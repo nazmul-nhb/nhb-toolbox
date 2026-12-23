@@ -985,6 +985,8 @@ export class Chronos {
 	 * @instance Returns a new `Chronos` instance with the specified unit added.
 	 * @param number The number of time unit to add (can be negative).
 	 * @param unit The time unit to add.
+	 *
+	 * Adding months or years stops at the last day of a shorter month (Jan 31 + 1 month is Feb 28/29).
 	 */
 	add(number: number, unit: TimeUnit): Chronos {
 		const d = new Date(this.#date);
@@ -1014,6 +1016,13 @@ export class Chronos {
 			case 'year':
 				d.setFullYear(d.getFullYear() + number);
 				break;
+		}
+
+		// A smaller day after a month/year step means it overflowed, so go back to month end.
+		if ((unit === 'month' || unit === 'year') && d.getDate() < this.#date.getDate()) {
+			d.setDate(0);
+			// The overflowed date may have been in a DST gap, which shifts the time.
+			d.setHours(this.#date.getHours(), this.#date.getMinutes());
 		}
 
 		return this.#cloneStates(new Chronos(d), 'add');
