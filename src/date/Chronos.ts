@@ -1808,7 +1808,7 @@ export class Chronos {
 		let year: number;
 
 		if (isNumber(date)) {
-			if (date > 0 && date <= 9999) {
+			if (date >= 0 && date <= 9999) {
 				year = date;
 			} else {
 				year = new Date(date).getFullYear();
